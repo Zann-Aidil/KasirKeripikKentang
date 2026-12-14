@@ -136,3 +136,8 @@ test('memvalidasi input produk baru untuk stok negatif dan harga terlalu rendah'
   });
   assert.equal(lolos.valid, true);
 });
+
+test('menolak proses pembayaran apabila keranjang belanja masih kosong', () => {
+  const kosong = hitungPembayaran([], 'TUNAI', 50000);
+  assert.equal(kosong.valid, false);
+});
